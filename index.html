@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XBau Nachricht 0210 - Bauantrag</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>XBau Nachricht 0210</h1>
+            <p class="subtitle">Bauantrag / Antrag auf Baugenehmigung</p>
+        </header>
+
+        <form id="xbau-form">
+            <!-- Nachrichtenkopf -->
+            <section class="form-section">
+                <h2>Nachrichtenkopf</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="autor-behoerde">Absendende Behörde/Stelle *</label>
+                        <input type="text" id="autor-behoerde" name="autorBehoerde" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="autor-kennung">Behördenkennung (Absender)</label>
+                        <input type="text" id="autor-kennung" name="autorKennung" placeholder="z.B. ags:12345678">
+                    </div>
+                    <div class="form-group">
+                        <label for="leser-behoerde">Empfangende Behörde *</label>
+                        <input type="text" id="leser-behoerde" name="leserBehoerde" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="leser-kennung">Behördenkennung (Empfänger)</label>
+                        <input type="text" id="leser-kennung" name="leserKennung" placeholder="z.B. ags:87654321">
+                    </div>
+                    <div class="form-group">
+                        <label for="aktenzeichen">Aktenzeichen</label>
+                        <input type="text" id="aktenzeichen" name="aktenzeichen">
+                    </div>
+                    <div class="form-group">
+                        <label for="referenznummer">Referenznummer</label>
+                        <input type="text" id="referenznummer" name="referenznummer">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Antragsteller (Bauherr) -->
+            <section class="form-section">
+                <h2>Antragsteller (Bauherr)</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="bauherr-typ">Typ *</label>
+                        <select id="bauherr-typ" name="bauherrTyp" required>
+                            <option value="">Bitte wählen</option>
+                            <option value="natuerlich">Natürliche Person</option>
+                            <option value="juristisch">Juristische Person</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bauherr-anrede">Anrede</label>
+                        <select id="bauherr-anrede" name="bauherrAnrede">
+                            <option value="">Bitte wählen</option>
+                            <option value="herr">Herr</option>
+                            <option value="frau">Frau</option>
+                            <option value="firma">Firma</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="bauherr-firma-group" style="display: none;">
+                        <label for="bauherr-firma">Firmenname *</label>
+                        <input type="text" id="bauherr-firma" name="bauherrFirma">
+                    </div>
+                    <div class="form-group">
+                        <label for="bauherr-vorname">Vorname *</label>
+                        <input type="text" id="bauherr-vorname" name="bauherrVorname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bauherr-nachname">Nachname *</label>
+                        <input type="text" id="bauherr-nachname" name="bauherrNachname" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="bauherr-strasse">Straße und Hausnummer *</label>
+                        <input type="text" id="bauherr-strasse" name="bauherrStrasse" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bauherr-plz">Postleitzahl *</label>
+                        <input type="text" id="bauherr-plz" name="bauherrPlz" pattern="[0-9]{5}" maxlength="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bauherr-ort">Ort *</label>
+                        <input type="text" id="bauherr-ort" name="bauherrOrt" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bauherr-telefon">Telefon</label>
+                        <input type="tel" id="bauherr-telefon" name="bauherrTelefon">
+                    </div>
+                    <div class="form-group">
+                        <label for="bauherr-email">E-Mail</label>
+                        <input type="email" id="bauherr-email" name="bauherrEmail">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bevollmächtigter -->
+            <section class="form-section">
+                <h2>Bevollmächtigter (optional)</h2>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="bevollmaechtigter-aktiv" name="bevollmaechtigterAktiv">
+                        <span>Bevollmächtigten angeben</span>
+                    </label>
+                </div>
+                <div id="bevollmaechtigter-fields" class="form-grid hidden">
+                    <div class="form-group">
+                        <label for="bevollm-anrede">Anrede</label>
+                        <select id="bevollm-anrede" name="bevollmAnrede">
+                            <option value="">Bitte wählen</option>
+                            <option value="herr">Herr</option>
+                            <option value="frau">Frau</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bevollm-vorname">Vorname</label>
+                        <input type="text" id="bevollm-vorname" name="bevollmVorname">
+                    </div>
+                    <div class="form-group">
+                        <label for="bevollm-nachname">Nachname</label>
+                        <input type="text" id="bevollm-nachname" name="bevollmNachname">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="bevollm-strasse">Straße und Hausnummer</label>
+                        <input type="text" id="bevollm-strasse" name="bevollmStrasse">
+                    </div>
+                    <div class="form-group">
+                        <label for="bevollm-plz">Postleitzahl</label>
+                        <input type="text" id="bevollm-plz" name="bevollmPlz" pattern="[0-9]{5}" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label for="bevollm-ort">Ort</label>
+                        <input type="text" id="bevollm-ort" name="bevollmOrt">
+                    </div>
+                    <div class="form-group">
+                        <label for="bevollm-telefon">Telefon</label>
+                        <input type="tel" id="bevollm-telefon" name="bevollmTelefon">
+                    </div>
+                    <div class="form-group">
+                        <label for="bevollm-email">E-Mail</label>
+                        <input type="email" id="bevollm-email" name="bevollmEmail">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bauvorhaben -->
+            <section class="form-section">
+                <h2>Bauvorhaben</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="vorhaben-art">Art des Vorhabens *</label>
+                        <select id="vorhaben-art" name="vorhabenArt" required>
+                            <option value="">Bitte wählen</option>
+                            <option value="neubau">Neubau</option>
+                            <option value="umbau">Umbau</option>
+                            <option value="anbau">Anbau</option>
+                            <option value="nutzungsaenderung">Nutzungsänderung</option>
+                            <option value="abbruch">Abbruch</option>
+                            <option value="sonstige">Sonstige bauliche Anlage</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="vorhaben-gebaeudeart">Gebäudeart *</label>
+                        <select id="vorhaben-gebaeudeart" name="vorhabenGebaeudeart" required>
+                            <option value="">Bitte wählen</option>
+                            <option value="wohngebaeude">Wohngebäude</option>
+                            <option value="einfamilienhaus">Einfamilienhaus</option>
+                            <option value="mehrfamilienhaus">Mehrfamilienhaus</option>
+                            <option value="gewerbe">Gewerbegebäude</option>
+                            <option value="industrie">Industriegebäude</option>
+                            <option value="landwirtschaft">Landwirtschaftliches Gebäude</option>
+                            <option value="garage">Garage/Carport</option>
+                            <option value="sonstige">Sonstige</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="vorhaben-bezeichnung">Bezeichnung des Vorhabens *</label>
+                        <input type="text" id="vorhaben-bezeichnung" name="vorhabenBezeichnung" required
+                               placeholder="z.B. Neubau eines Einfamilienhauses mit Garage">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="vorhaben-beschreibung">Kurzbeschreibung</label>
+                        <textarea id="vorhaben-beschreibung" name="vorhabenBeschreibung" rows="3"
+                                  placeholder="Zusätzliche Beschreibung des Bauvorhabens"></textarea>
+                    </div>
+                </div>
+
+                <h3>Baugrundstück</h3>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="grundstueck-strasse">Straße und Hausnummer *</label>
+                        <input type="text" id="grundstueck-strasse" name="grundstueckStrasse" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="grundstueck-plz">Postleitzahl *</label>
+                        <input type="text" id="grundstueck-plz" name="grundstueckPlz" pattern="[0-9]{5}" maxlength="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="grundstueck-ort">Ort *</label>
+                        <input type="text" id="grundstueck-ort" name="grundstueckOrt" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="grundstueck-gemarkung">Gemarkung *</label>
+                        <input type="text" id="grundstueck-gemarkung" name="grundstueckGemarkung" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="grundstueck-flur">Flur *</label>
+                        <input type="text" id="grundstueck-flur" name="grundstueckFlur" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="grundstueck-flurstueck">Flurstück *</label>
+                        <input type="text" id="grundstueck-flurstueck" name="grundstueckFlurstueck" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="grundstueck-flaeche">Grundstücksfläche (m²)</label>
+                        <input type="number" id="grundstueck-flaeche" name="grundstueckFlaeche" min="0" step="0.01">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Entwurfsverfasser -->
+            <section class="form-section">
+                <h2>Entwurfsverfasser (Architekt/Planer)</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="planer-anrede">Anrede</label>
+                        <select id="planer-anrede" name="planerAnrede">
+                            <option value="">Bitte wählen</option>
+                            <option value="herr">Herr</option>
+                            <option value="frau">Frau</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="planer-titel">Titel</label>
+                        <input type="text" id="planer-titel" name="planerTitel" placeholder="z.B. Dipl.-Ing.">
+                    </div>
+                    <div class="form-group">
+                        <label for="planer-vorname">Vorname *</label>
+                        <input type="text" id="planer-vorname" name="planerVorname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="planer-nachname">Nachname *</label>
+                        <input type="text" id="planer-nachname" name="planerNachname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="planer-qualifikation">Qualifikation/Berechtigung *</label>
+                        <select id="planer-qualifikation" name="planerQualifikation" required>
+                            <option value="">Bitte wählen</option>
+                            <option value="architekt">Architekt</option>
+                            <option value="bauingenieur">Bauingenieur</option>
+                            <option value="innenarchitekt">Innenarchitekt</option>
+                            <option value="landschaftsarchitekt">Landschaftsarchitekt</option>
+                            <option value="sonstige">Sonstige Bauvorlageberechtigung</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="planer-kammernr">Kammernummer</label>
+                        <input type="text" id="planer-kammernr" name="planerKammernr">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="planer-strasse">Straße und Hausnummer *</label>
+                        <input type="text" id="planer-strasse" name="planerStrasse" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="planer-plz">Postleitzahl *</label>
+                        <input type="text" id="planer-plz" name="planerPlz" pattern="[0-9]{5}" maxlength="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="planer-ort">Ort *</label>
+                        <input type="text" id="planer-ort" name="planerOrt" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="planer-telefon">Telefon *</label>
+                        <input type="tel" id="planer-telefon" name="planerTelefon" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="planer-email">E-Mail *</label>
+                        <input type="email" id="planer-email" name="planerEmail" required>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technische Angaben -->
+            <section class="form-section">
+                <h2>Technische Angaben</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="tech-geschosse">Anzahl Vollgeschosse</label>
+                        <input type="number" id="tech-geschosse" name="techGeschosse" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="tech-wohneinheiten">Anzahl Wohneinheiten</label>
+                        <input type="number" id="tech-wohneinheiten" name="techWohneinheiten" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="tech-grundflaeche">Bebaute Grundfläche (m²)</label>
+                        <input type="number" id="tech-grundflaeche" name="techGrundflaeche" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="tech-geschossflaeche">Geschossfläche (m²)</label>
+                        <input type="number" id="tech-geschossflaeche" name="techGeschossflaeche" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="tech-bruttorauminhalt">Brutto-Rauminhalt (m³)</label>
+                        <input type="number" id="tech-bruttorauminhalt" name="techBruttorauminhalt" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="tech-baukosten">Geschätzte Baukosten (€)</label>
+                        <input type="number" id="tech-baukosten" name="techBaukosten" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="tech-stellplaetze">Anzahl Stellplätze</label>
+                        <input type="number" id="tech-stellplaetze" name="techStellplaetze" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="tech-bauweise">Bauweise</label>
+                        <select id="tech-bauweise" name="techBauweise">
+                            <option value="">Bitte wählen</option>
+                            <option value="offen">Offene Bauweise</option>
+                            <option value="geschlossen">Geschlossene Bauweise</option>
+                            <option value="abweichend">Abweichende Bauweise</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Anlagen -->
+            <section class="form-section">
+                <h2>Anlagen und Dokumente</h2>
+                <div class="form-group">
+                    <label>Beigefügte Unterlagen</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="anlagen" value="lageplan">
+                            <span>Lageplan</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="anlagen" value="bauzeichnungen">
+                            <span>Bauzeichnungen (Grundrisse, Schnitte, Ansichten)</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="anlagen" value="baubeschreibung">
+                            <span>Baubeschreibung</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="anlagen" value="berechnung">
+                            <span>Berechnungen (GRZ, GFZ, etc.)</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="anlagen" value="standsicherheit">
+                            <span>Standsicherheitsnachweis</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="anlagen" value="waermeschutz">
+                            <span>Wärmeschutznachweis</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="anlagen" value="schallschutz">
+                            <span>Schallschutznachweis</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="anlagen" value="entwasserung">
+                            <span>Entwässerungsplan</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="anlagen" value="freiflaechen">
+                            <span>Freiflächengestaltungsplan</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="anlagen" value="brandschutz">
+                            <span>Brandschutznachweis</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label for="anlagen-sonstige">Sonstige Anlagen</label>
+                    <textarea id="anlagen-sonstige" name="anlagenSonstige" rows="2"
+                              placeholder="Weitere Anlagen, die dem Antrag beigefügt werden"></textarea>
+                </div>
+            </section>
+
+            <!-- Bemerkungen -->
+            <section class="form-section">
+                <h2>Bemerkungen</h2>
+                <div class="form-group full-width">
+                    <label for="bemerkungen">Zusätzliche Hinweise oder Bemerkungen</label>
+                    <textarea id="bemerkungen" name="bemerkungen" rows="4"
+                              placeholder="Weitere Informationen zum Bauantrag"></textarea>
+                </div>
+            </section>
+
+            <!-- Erklärungen -->
+            <section class="form-section">
+                <h2>Erklärungen</h2>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="erklaerung-richtigkeit" name="erklaerungRichtigkeit" required>
+                        <span>Ich versichere, dass alle Angaben in diesem Antrag vollständig und richtig sind. *</span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="erklaerung-datenschutz" name="erklaerungDatenschutz" required>
+                        <span>Ich habe die Datenschutzhinweise zur Kenntnis genommen und stimme der Verarbeitung meiner Daten zu. *</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Buttons -->
+            <div class="form-actions">
+                <button type="button" id="btn-preview" class="btn btn-secondary">Vorschau</button>
+                <button type="button" id="btn-export" class="btn btn-secondary">Als XML exportieren</button>
+                <button type="submit" class="btn btn-primary">Antrag absenden</button>
+            </div>
+        </form>
+
+        <!-- Preview Modal -->
+        <div id="preview-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Vorschau der XBau 0210 Nachricht</h2>
+                    <button type="button" class="modal-close" id="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <pre id="preview-content"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
