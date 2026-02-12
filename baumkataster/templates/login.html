@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Anmelden{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white text-center py-4">
+                <h3 class="mb-1"><i class="bi bi-person-badge me-2"></i>Anmeldung mit bundID</h3>
+                <p class="mb-0 small opacity-75">Sicherer Zugang zum Baumkataster-Fachverfahren</p>
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle me-2"></i>
+                    <strong>Demo-Modus:</strong> In der Produktivumgebung würde hier der echte
+                    OAuth2-Flow über die bundID-Infrastruktur starten. Wählen Sie unten ein Demo-Profil.
+                </div>
+
+                <h5 class="mb-3">Demo-Profil auswählen:</h5>
+
+                <!-- Bürger-Login -->
+                <a href="{{ url_for('login_as', user_id='usr-buerger-001') }}" class="text-decoration-none">
+                    <div class="card mb-3 border-success login-card">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="login-avatar bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                                <i class="bi bi-person"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">Max Mustermann</h6>
+                                <span class="badge bg-success">Bürger</span>
+                                <p class="text-muted small mb-0 mt-1">bundID: DE-BID-2024-MUSTER-001</p>
+                            </div>
+                            <i class="bi bi-arrow-right-circle text-success fs-4"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Bürger 2 Login -->
+                <a href="{{ url_for('login_as', user_id='usr-buerger-002') }}" class="text-decoration-none">
+                    <div class="card mb-3 border-success login-card">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="login-avatar bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                                <i class="bi bi-person"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">Erika Beispiel</h6>
+                                <span class="badge bg-success">Bürger</span>
+                                <p class="text-muted small mb-0 mt-1">bundID: DE-BID-2024-BEISPIEL-002</p>
+                            </div>
+                            <i class="bi bi-arrow-right-circle text-success fs-4"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Sachbearbeiter-Login -->
+                <a href="{{ url_for('login_as', user_id='usr-sachbearbeiter-001') }}" class="text-decoration-none">
+                    <div class="card mb-3 border-primary login-card">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="login-avatar bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                                <i class="bi bi-building"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">Sabine Grünwald</h6>
+                                <span class="badge bg-primary">Sachbearbeiter – Amt für Umwelt</span>
+                                <p class="text-muted small mb-0 mt-1">bundID: DE-BID-2024-AMT-UMWELT-001</p>
+                            </div>
+                            <i class="bi bi-arrow-right-circle text-primary fs-4"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <hr>
+                <div class="text-center">
+                    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>Zurück zur Startseite
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- bundID Info -->
+        <div class="card mt-3 border-0 bg-light">
+            <div class="card-body text-center small text-muted">
+                <i class="bi bi-shield-lock me-1"></i>
+                Die bundID ist der digitale Personalausweis für Online-Verwaltungsleistungen.
+                Die Authentifizierung erfolgt über einen sicheren OAuth2-Flow.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

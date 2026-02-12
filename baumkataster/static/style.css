@@ -1,0 +1,139 @@
+/* Baumkataster Herten – Custom Styles */
+
+:root {
+    --bk-green: #2d7a3a;
+    --bk-green-light: #e8f5e9;
+    --bk-blue: #1565c0;
+    --bk-blue-light: #e3f2fd;
+}
+
+/* Navbar */
+.navbar {
+    background: linear-gradient(135deg, var(--bk-green) 0%, var(--bk-blue) 100%) !important;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Hero-Bereich */
+.hero-section {
+    background: linear-gradient(135deg, var(--bk-green-light) 0%, var(--bk-blue-light) 100%);
+    border: 1px solid #c8e6c9;
+}
+
+/* Karten */
+.card {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.2s;
+}
+
+.card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Login-Karten */
+.login-card {
+    transition: transform 0.15s, box-shadow 0.15s;
+    cursor: pointer;
+}
+
+.login-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Tabellen */
+.table th {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: #555;
+}
+
+.table th.sortable {
+    cursor: pointer;
+}
+
+.table th.sortable:hover {
+    color: var(--bk-blue);
+}
+
+/* Statistik-Kacheln */
+.col-md-3 > .card {
+    transition: transform 0.15s;
+}
+
+.col-md-3 > .card:hover {
+    transform: translateY(-3px);
+}
+
+/* Badges */
+.badge {
+    font-weight: 500;
+}
+
+/* Footer */
+footer {
+    font-size: 0.9rem;
+}
+
+footer h6 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive Anpassungen */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 2rem 1rem !important;
+    }
+
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+
+    .table {
+        font-size: 0.85rem;
+    }
+}
+
+/* Alert-Styling */
+.alert {
+    border-radius: 0.5rem;
+}
+
+/* Form-Styling */
+.form-label {
+    font-weight: 500;
+    color: #333;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    font-size: 0.9rem;
+}
+
+/* Tab-Content */
+.tab-content > .tab-pane {
+    padding: 0;
+}
+
+.tab-content .card {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+/* Schutzstatus-Badge Animation */
+.badge i {
+    margin-right: 2px;
+}
+
+/* Pflege-Countdown */
+.border.rounded.p-3 {
+    background: #fafafa;
+}

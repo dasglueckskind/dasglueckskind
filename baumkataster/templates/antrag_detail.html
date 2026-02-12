@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+{% block title %}Antrag – {{ antrag.antragstyp }}{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+        <li class="breadcrumb-item active">Antrag {{ antrag.id }}</li>
+    </ol>
+</nav>
+
+<div class="d-flex justify-content-between align-items-start mb-4">
+    <div>
+        <h2>
+            <i class="bi bi-file-earmark-text me-2"></i>{{ antrag.antragstyp }}
+            {% if antrag.status == 'Eingereicht' %}
+            <span class="badge bg-info fs-6"><i class="bi bi-hourglass-split me-1"></i>{{ antrag.status }}</span>
+            {% elif antrag.status == 'In Prüfung' %}
+            <span class="badge bg-warning text-dark fs-6"><i class="bi bi-search me-1"></i>{{ antrag.status }}</span>
+            {% elif antrag.status == 'Gutachten erforderlich' %}
+            <span class="badge bg-secondary fs-6"><i class="bi bi-file-medical me-1"></i>{{ antrag.status }}</span>
+            {% elif antrag.status == 'Genehmigt' %}
+            <span class="badge bg-success fs-6"><i class="bi bi-check-circle me-1"></i>{{ antrag.status }}</span>
+            {% elif antrag.status == 'Abgelehnt' %}
+            <span class="badge bg-danger fs-6"><i class="bi bi-x-circle me-1"></i>{{ antrag.status }}</span>
+            {% endif %}
+        </h2>
+        <p class="text-muted">Antrag vom {{ antrag.antragseingang[:10] }}</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Antragsinformationen -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-file-earmark-text me-2"></i>Antragsdaten</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <td class="fw-bold text-muted" style="width: 40%;">Antrags-ID</td>
+                        <td><code>{{ antrag.id }}</code></td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-muted">Antragstyp</td>
+                        <td><strong>{{ antrag.antragstyp }}</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-muted">Antragsteller</td>
+                        <td>{{ antragsteller.name if antragsteller else 'Unbekannt' }}</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-muted">Eingang</td>
+                        <td>{{ antrag.antragseingang[:10] }}</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-muted">Status</td>
+                        <td>
+                            {% if antrag.status == 'Eingereicht' %}
+                            <span class="badge bg-info">{{ antrag.status }}</span>
+                            {% elif antrag.status == 'In Prüfung' %}
+                            <span class="badge bg-warning text-dark">{{ antrag.status }}</span>
+                            {% elif antrag.status == 'Gutachten erforderlich' %}
+                            <span class="badge bg-secondary">{{ antrag.status }}</span>
+                            {% elif antrag.status == 'Genehmigt' %}
+                            <span class="badge bg-success">{{ antrag.status }}</span>
+                            {% elif antrag.status == 'Abgelehnt' %}
+                            <span class="badge bg-danger">{{ antrag.status }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% if antrag.entscheidungsdatum %}
+                    <tr>
+                        <td class="fw-bold text-muted">Entscheidung am</td>
+                        <td>{{ antrag.entscheidungsdatum }}</td>
+                    </tr>
+                    {% endif %}
+                    {% if antrag.dokumente %}
+                    <tr>
+                        <td class="fw-bold text-muted">Dokumente</td>
+                        <td>{{ antrag.dokumente }}</td>
+                    </tr>
+                    {% endif %}
+                </table>
+
+                <h6 class="mt-3">Begründung des Antragstellers:</h6>
+                <div class="bg-light rounded p-3">
+                    {{ antrag.begruendung }}
+                </div>
+
+                {% if antrag.sachbearbeiter_notiz %}
+                <h6 class="mt-3">
+                    {% if user.rolle == 'Sachbearbeiter' %}Eigene Notiz{% else %}Mitteilung des Umweltamts{% endif %}:
+                </h6>
+                <div class="bg-light rounded p-3 border-start border-primary border-3">
+                    {{ antrag.sachbearbeiter_notiz }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Baum-Informationen -->
+    <div class="col-md-6">
+        {% if baum %}
+        <div class="card mb-4">
+            <div class="card-header {% if baum.ist_geschuetzt %}bg-success text-white{% endif %}">
+                <h5 class="mb-0">
+                    <i class="bi bi-tree me-2"></i>Betroffener Baum
+                    {% if baum.ist_geschuetzt %}
+                    <span class="badge bg-light text-success ms-2">Geschützt</span>
+                    {% endif %}
+                </h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless mb-0">
+                    <tr>
+                        <td class="fw-bold text-muted" style="width: 40%;">Baumart</td>
+                        <td>{{ baum.baumart }}</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-muted">Kategorie</td>
+                        <td>{{ baum.kategorie }}</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-muted">Stammumfang</td>
+                        <td>{{ baum.stammumfang_cm }} cm</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-muted">Standort</td>
+                        <td>{{ baum.standort_adresse }}</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-muted">Zustand</td>
+                        <td>
+                            {% if baum.zustand in ('Sehr gut', 'Gut') %}
+                            <span class="badge bg-success">{{ baum.zustand }}</span>
+                            {% elif baum.zustand == 'Ausreichend' %}
+                            <span class="badge bg-warning text-dark">{{ baum.zustand }}</span>
+                            {% elif baum.zustand == 'Schlecht' %}
+                            <span class="badge bg-danger">{{ baum.zustand }}</span>
+                            {% else %}
+                            <span class="badge bg-dark">{{ baum.zustand }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-muted">Schutzstatus</td>
+                        <td class="small">{{ baum.schutz_grund }}</td>
+                    </tr>
+                </table>
+                <a href="{{ url_for('baum_detail', baum_id=baum.id) }}" class="btn btn-sm btn-outline-primary mt-2">
+                    <i class="bi bi-eye me-1"></i>Baum-Details anzeigen
+                </a>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Sachbearbeiter: Entscheidungs-Formular -->
+        {% if user.rolle == 'Sachbearbeiter' and antrag.status not in ('Genehmigt', 'Abgelehnt') %}
+        <div class="card border-primary">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Antrag bearbeiten</h5>
+            </div>
+            <div class="card-body">
+                <form action="{{ url_for('antrag_entscheiden', antrag_id=antrag.id) }}" method="POST" id="entscheidungForm">
+                    <div class="mb-3">
+                        <label for="status" class="form-label">Status ändern *</label>
+                        <select class="form-select" id="status" name="status" required>
+                            {% for s in antragsstatus %}
+                            <option value="{{ s }}" {% if antrag.status == s %}selected{% endif %}>{{ s }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="sachbearbeiter_notiz" class="form-label">
+                            Interne Notiz / Begründung
+                            <span id="notizPflicht" class="text-danger" style="display: none;">(Pflichtfeld bei Ablehnung)</span>
+                        </label>
+                        <textarea class="form-control" id="sachbearbeiter_notiz" name="sachbearbeiter_notiz"
+                                  rows="4" placeholder="Begründung, Auflagen, Hinweise...">{{ antrag.sachbearbeiter_notiz }}</textarea>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-send me-1"></i>Entscheidung speichern und Antragsteller benachrichtigen
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if antrag.status in ('Genehmigt', 'Abgelehnt') %}
+        <div class="card border-{{ 'success' if antrag.status == 'Genehmigt' else 'danger' }}">
+            <div class="card-header bg-{{ 'success' if antrag.status == 'Genehmigt' else 'danger' }} text-white">
+                <h5 class="mb-0">
+                    {% if antrag.status == 'Genehmigt' %}
+                    <i class="bi bi-check-circle me-2"></i>Antrag genehmigt
+                    {% else %}
+                    <i class="bi bi-x-circle me-2"></i>Antrag abgelehnt
+                    {% endif %}
+                </h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Entscheidungsdatum:</strong> {{ antrag.entscheidungsdatum or 'Nicht angegeben' }}</p>
+                {% if antrag.sachbearbeiter_notiz %}
+                <p><strong>Begründung:</strong></p>
+                <div class="bg-light rounded p-3">{{ antrag.sachbearbeiter_notiz }}</div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const statusSelect = document.getElementById('status');
+const notizPflicht = document.getElementById('notizPflicht');
+const notizFeld = document.getElementById('sachbearbeiter_notiz');
+
+if (statusSelect) {
+    statusSelect.addEventListener('change', function() {
+        if (this.value === 'Abgelehnt') {
+            notizPflicht.style.display = 'inline';
+            notizFeld.required = true;
+        } else {
+            notizPflicht.style.display = 'none';
+            notizFeld.required = false;
+        }
+    });
+}
+</script>
+{% endblock %}

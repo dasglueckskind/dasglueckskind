@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+{% block title %}Startseite{% endblock %}
+
+{% block content %}
+<!-- Hero-Bereich -->
+<div class="hero-section text-center py-5 mb-4 rounded-3">
+    <div class="py-4">
+        <h1 class="display-5 fw-bold text-primary">
+            <i class="bi bi-tree-fill"></i> Baumkataster der Stadt Herten
+        </h1>
+        <p class="lead text-muted mx-auto" style="max-width: 700px;">
+            Digitales Fachverfahren zur Umsetzung der Baumschutzsatzung.
+            Verwalten Sie Ihre Bäume, prüfen Sie den Schutzstatus und stellen Sie Genehmigungsanträge online.
+        </p>
+        {% if not user %}
+        <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg mt-3">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Mit bundID anmelden
+        </a>
+        {% else %}
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg mt-3">
+            <i class="bi bi-speedometer2 me-2"></i>Zum Dashboard
+        </a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Info-Karten -->
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card h-100 border-success">
+            <div class="card-body text-center">
+                <div class="display-4 text-success mb-3"><i class="bi bi-shield-check"></i></div>
+                <h5 class="card-title">Baumschutz</h5>
+                <p class="card-text">
+                    Die Baumschutzsatzung schützt den Baumbestand im Stadtgebiet Herten
+                    und regelt Fällungen, Rückschnitte und andere Eingriffe.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-primary">
+            <div class="card-body text-center">
+                <div class="display-4 text-primary mb-3"><i class="bi bi-file-earmark-text"></i></div>
+                <h5 class="card-title">Online-Anträge</h5>
+                <p class="card-text">
+                    Stellen Sie Fällanträge und Rückschnittsanträge bequem online.
+                    Verfolgen Sie den Bearbeitungsstand in Echtzeit.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-warning">
+            <div class="card-body text-center">
+                <div class="display-4 text-warning mb-3"><i class="bi bi-person-badge"></i></div>
+                <h5 class="card-title">bundID-Login</h5>
+                <p class="card-text">
+                    Melden Sie sich sicher mit Ihrer bundID an.
+                    Ihre Daten werden gemäß DSGVO verarbeitet.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Baumschutzsatzung Info -->
+<div class="card mb-5">
+    <div class="card-header bg-success text-white">
+        <h4 class="mb-0"><i class="bi bi-info-circle me-2"></i>Baumschutzsatzung Herten – Übersicht</h4>
+    </div>
+    <div class="card-body">
+        <h5>Welche Bäume sind geschützt?</h5>
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h6><i class="bi bi-tree me-2 text-success"></i>Laubbäume</h6>
+                        <p class="mb-1">Geschützt ab <strong>80 cm Stammumfang</strong></p>
+                        <small class="text-muted">Gemessen in 1 m Höhe über dem Erdboden</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h6><i class="bi bi-tree me-2 text-success"></i>Nadelbäume</h6>
+                        <p class="mb-1">Geschützt ab <strong>100 cm Stammumfang</strong></p>
+                        <small class="text-muted">Gemessen in 1 m Höhe über dem Erdboden</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-info">
+            <h6><i class="bi bi-exclamation-circle me-2"></i>Obstbäume</h6>
+            <p class="mb-0">
+                Obstbäume sind grundsätzlich <strong>nicht</strong> geschützt.
+                <strong>Ausnahmen:</strong> Walnuss, Esskastanie und Maulbeere unterliegen dem Baumschutz
+                (Grenzwert: 80 cm Stammumfang).
+            </p>
+        </div>
+
+        <div class="alert alert-secondary">
+            <h6><i class="bi bi-diagram-3 me-2"></i>Mehrstämmige Bäume</h6>
+            <p class="mb-0">
+                Bei mehrstämmigen Bäumen genügt es, wenn <strong>mindestens ein Stamm</strong>
+                den jeweiligen Grenzwert erreicht.
+            </p>
+        </div>
+
+        <h5 class="mt-4">Genehmigungspflichtige Maßnahmen</h5>
+        <ul class="list-group mb-4">
+            <li class="list-group-item"><i class="bi bi-scissors me-2 text-danger"></i><strong>Fällung</strong> geschützter Bäume</li>
+            <li class="list-group-item"><i class="bi bi-scissors me-2 text-warning"></i><strong>Erheblicher Rückschnitt</strong> (mehr als 25% der Krone)</li>
+            <li class="list-group-item"><i class="bi bi-scissors me-2 text-warning"></i><strong>Wurzelschnitt</strong> im Kronenbereich</li>
+        </ul>
+
+        <h5>Ausnahmen (keine Genehmigung erforderlich)</h5>
+        <div class="row g-3">
+            {% for ausnahme in ausnahmen %}
+            <div class="col-md-4">
+                <div class="card border-warning h-100">
+                    <div class="card-body">
+                        <h6 class="card-title text-warning">
+                            <i class="bi bi-exclamation-triangle me-1"></i>{{ ausnahme.titel }}
+                        </h6>
+                        <p class="card-text small">{{ ausnahme.beschreibung }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Schutzprüfung -->
+<div class="card mb-5" id="schutzpruefung">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0"><i class="bi bi-search me-2"></i>Schutzstatus prüfen</h4>
+    </div>
+    <div class="card-body">
+        <p>Prüfen Sie hier schnell und unkompliziert, ob ein Baum nach der Hertener Baumschutzsatzung geschützt ist.</p>
+
+        <form id="schutzForm" class="row g-3">
+            <div class="col-md-4">
+                <label for="pruef_kategorie" class="form-label">Kategorie</label>
+                <select class="form-select" id="pruef_kategorie" required>
+                    <option value="">Bitte wählen...</option>
+                    <option value="Laubbaum">Laubbaum</option>
+                    <option value="Nadelbaum">Nadelbaum</option>
+                    <option value="Obstbaum">Obstbaum</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label for="pruef_baumart" class="form-label">Baumart</label>
+                <input type="text" class="form-control" id="pruef_baumart" placeholder="z.B. Eiche, Fichte..." required>
+            </div>
+            <div class="col-md-3">
+                <label for="pruef_stammumfang" class="form-label">
+                    Stammumfang (cm)
+                    <i class="bi bi-question-circle" data-bs-toggle="tooltip"
+                       title="Gemessen in 1 Meter Höhe über dem Erdboden. Umfang = Durchmesser × 3,14"></i>
+                </label>
+                <input type="number" class="form-control" id="pruef_stammumfang" min="1" placeholder="z.B. 85" required>
+            </div>
+            <div class="col-md-1 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+        </form>
+
+        <div id="schutzErgebnis" class="mt-4" style="display: none;"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('schutzForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const kategorie = document.getElementById('pruef_kategorie').value;
+    const baumart = document.getElementById('pruef_baumart').value;
+    const stammumfang = document.getElementById('pruef_stammumfang').value;
+
+    fetch(`/api/pruefe-schutz?kategorie=${encodeURIComponent(kategorie)}&baumart=${encodeURIComponent(baumart)}&stammumfang=${encodeURIComponent(stammumfang)}`)
+        .then(r => r.json())
+        .then(data => {
+            const div = document.getElementById('schutzErgebnis');
+            div.style.display = 'block';
+
+            if (data.error) {
+                div.innerHTML = `<div class="alert alert-warning"><i class="bi bi-exclamation-circle me-2"></i>${data.error}</div>`;
+                return;
+            }
+
+            if (data.geschuetzt) {
+                div.innerHTML = `
+                    <div class="alert alert-success border-success">
+                        <h5><i class="bi bi-shield-check me-2"></i>Dieser Baum ist geschützt</h5>
+                        <p class="mb-0">${data.begruendung}</p>
+                        <hr>
+                        <p class="mb-0 small"><i class="bi bi-info-circle me-2"></i>Für Fällungen, Rückschnitte >25% und Wurzelschnitte im Kronenbereich benötigen Sie eine Genehmigung.</p>
+                    </div>`;
+            } else {
+                div.innerHTML = `
+                    <div class="alert alert-secondary border-secondary">
+                        <h5><i class="bi bi-shield me-2"></i>Dieser Baum ist nicht geschützt</h5>
+                        <p class="mb-0">${data.begruendung}</p>
+                    </div>`;
+            }
+        })
+        .catch(err => {
+            document.getElementById('schutzErgebnis').innerHTML =
+                `<div class="alert alert-danger">Fehler bei der Prüfung. Bitte versuchen Sie es erneut.</div>`;
+            document.getElementById('schutzErgebnis').style.display = 'block';
+        });
+});
+
+// Tooltips initialisieren
+var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+tooltipTriggerList.map(function (el) { return new bootstrap.Tooltip(el); });
+</script>
+{% endblock %}

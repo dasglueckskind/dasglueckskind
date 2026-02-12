@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Genehmigungsantrag stellen{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+        <li class="breadcrumb-item active">Genehmigungsantrag stellen</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-file-earmark-plus me-2"></i>Genehmigungsantrag stellen</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h6><i class="bi bi-info-circle me-2"></i>Hinweis</h6>
+                    <p class="mb-1">Nach der Baumschutzsatzung der Stadt Herten sind Fällungen, erhebliche Rückschnitte und Wurzelschnitte
+                    an geschützten Bäumen genehmigungspflichtig.</p>
+                    <p class="mb-0"><strong>Bearbeitungszeit:</strong> In der Regel 4–6 Wochen nach Antragseingang.</p>
+                </div>
+
+                {% if not baeume %}
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    Sie haben noch keine Bäume registriert. Bitte registrieren Sie zuerst den betroffenen Baum.
+                    <a href="{{ url_for('baum_neu') }}" class="alert-link">Baum registrieren</a>
+                </div>
+                {% else %}
+                <form method="POST" id="antragForm">
+                    <!-- Baum auswählen -->
+                    <div class="mb-3">
+                        <label for="baum_id" class="form-label">Betroffener Baum *</label>
+                        <select class="form-select" id="baum_id" name="baum_id" required>
+                            <option value="">Bitte wählen...</option>
+                            {% for baum in baeume %}
+                            <option value="{{ baum.id }}"
+                                    data-geschuetzt="{{ 'ja' if baum.ist_geschuetzt else 'nein' }}"
+                                    {% if form and form.get('baum_id') == baum.id %}selected{% endif %}>
+                                {{ baum.baumart }} – {{ baum.standort_adresse }} ({{ baum.stammumfang_cm }} cm, {{ baum.kategorie }})
+                                {% if baum.ist_geschuetzt %}[GESCHÜTZT]{% endif %}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <div id="baumSchutzInfo" class="mt-2" style="display: none;"></div>
+                    </div>
+
+                    <!-- Antragstyp -->
+                    <div class="mb-3">
+                        <label for="antragstyp" class="form-label">Art des Antrags *</label>
+                        <select class="form-select" id="antragstyp" name="antragstyp" required>
+                            <option value="">Bitte wählen...</option>
+                            {% for typ in antragstypen %}
+                            <option value="{{ typ }}" {% if form and form.get('antragstyp') == typ %}selected{% endif %}>{{ typ }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Begründung -->
+                    <div class="mb-3">
+                        <label for="begruendung" class="form-label">
+                            Ausführliche Begründung *
+                            <span class="text-muted small">(mindestens 50 Zeichen)</span>
+                        </label>
+                        <textarea class="form-control" id="begruendung" name="begruendung" rows="6" required
+                                  minlength="50"
+                                  placeholder="Bitte beschreiben Sie ausführlich, warum die Maßnahme erforderlich ist. Geben Sie relevante Umstände an (z.B. Schäden, Gutachten, Sicherheitsbedenken)...">{{ form.get('begruendung', '') if form else '' }}</textarea>
+                        <div class="form-text">
+                            <span id="zeichenZaehler">0</span>/50 Zeichen (Minimum)
+                        </div>
+                    </div>
+
+                    <!-- Dokumente (Simulation) -->
+                    <div class="mb-3">
+                        <label for="dokumente" class="form-label">
+                            <i class="bi bi-paperclip me-1"></i>Dokumente/Fotos anhängen (optional)
+                        </label>
+                        <input type="text" class="form-control" id="dokumente" name="dokumente"
+                               value="{{ form.get('dokumente', '') if form else '' }}"
+                               placeholder="Dateinamen durch Komma getrennt (Simulation)">
+                        <div class="form-text">
+                            In der Produktivversion könnten hier Fotos und Gutachten hochgeladen werden.
+                        </div>
+                    </div>
+
+                    <hr>
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Abbrechen
+                        </a>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <i class="bi bi-send me-1"></i>Antrag einreichen
+                        </button>
+                    </div>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Zeichenzähler
+const textfeld = document.getElementById('begruendung');
+const zaehler = document.getElementById('zeichenZaehler');
+
+if (textfeld) {
+    textfeld.addEventListener('input', function() {
+        const len = this.value.length;
+        zaehler.textContent = len;
+        zaehler.className = len >= 50 ? 'text-success' : 'text-danger';
+    });
+    // Initial
+    textfeld.dispatchEvent(new Event('input'));
+}
+
+// Schutzstatus-Info bei Baumauswahl
+const baumSelect = document.getElementById('baum_id');
+if (baumSelect) {
+    baumSelect.addEventListener('change', function() {
+        const option = this.options[this.selectedIndex];
+        const infoDiv = document.getElementById('baumSchutzInfo');
+        if (!option.value) {
+            infoDiv.style.display = 'none';
+            return;
+        }
+        const geschuetzt = option.dataset.geschuetzt === 'ja';
+        infoDiv.style.display = 'block';
+        if (geschuetzt) {
+            infoDiv.innerHTML = '<div class="alert alert-success py-2 mb-0"><i class="bi bi-shield-check me-2"></i>Dieser Baum ist <strong>geschützt</strong>. Ein Genehmigungsantrag ist erforderlich.</div>';
+        } else {
+            infoDiv.innerHTML = '<div class="alert alert-secondary py-2 mb-0"><i class="bi bi-shield me-2"></i>Dieser Baum ist <strong>nicht geschützt</strong>. Eine Genehmigung ist möglicherweise nicht erforderlich. Sie können dennoch einen Antrag zur Dokumentation stellen.</div>';
+        }
+    });
+}
+</script>
+{% endblock %}

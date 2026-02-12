@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block title %}Mein Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2><i class="bi bi-speedometer2 me-2"></i>Mein Dashboard</h2>
+        <p class="text-muted mb-0">Willkommen, {{ user.name }}</p>
+    </div>
+    <div>
+        <a href="{{ url_for('baum_neu') }}" class="btn btn-success me-2">
+            <i class="bi bi-plus-circle me-1"></i>Baum registrieren
+        </a>
+        <a href="{{ url_for('antrag_neu') }}" class="btn btn-primary">
+            <i class="bi bi-file-earmark-plus me-1"></i>Antrag stellen
+        </a>
+    </div>
+</div>
+
+<!-- Meine Bäume -->
+<div class="card mb-4">
+    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-tree me-2"></i>Meine Bäume ({{ baeume|length }})</h5>
+        <a href="{{ url_for('baum_neu') }}" class="btn btn-sm btn-light">
+            <i class="bi bi-plus-circle me-1"></i>Neuen Baum registrieren
+        </a>
+    </div>
+    <div class="card-body p-0">
+        {% if baeume %}
+        <div class="table-responsive">
+            <table class="table table-hover mb-0" id="baeume-table">
+                <thead class="table-light">
+                    <tr>
+                        <th class="sortable" data-sort="baumart">Baumart <i class="bi bi-arrow-down-up"></i></th>
+                        <th>Kategorie</th>
+                        <th class="sortable" data-sort="stammumfang">Umfang (cm) <i class="bi bi-arrow-down-up"></i></th>
+                        <th>Standort</th>
+                        <th>Zustand</th>
+                        <th>Schutzstatus</th>
+                        <th>Aktionen</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for baum in baeume %}
+                    <tr>
+                        <td><strong>{{ baum.baumart }}</strong></td>
+                        <td><span class="badge bg-secondary">{{ baum.kategorie }}</span></td>
+                        <td>{{ baum.stammumfang_cm }}</td>
+                        <td class="small">{{ baum.standort_adresse }}</td>
+                        <td>
+                            {% if baum.zustand == 'Sehr gut' %}
+                            <span class="badge bg-success">{{ baum.zustand }}</span>
+                            {% elif baum.zustand == 'Gut' %}
+                            <span class="badge bg-success">{{ baum.zustand }}</span>
+                            {% elif baum.zustand == 'Ausreichend' %}
+                            <span class="badge bg-warning text-dark">{{ baum.zustand }}</span>
+                            {% elif baum.zustand == 'Schlecht' %}
+                            <span class="badge bg-danger">{{ baum.zustand }}</span>
+                            {% else %}
+                            <span class="badge bg-dark">{{ baum.zustand }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if baum.ist_geschuetzt %}
+                            <span class="badge bg-success"><i class="bi bi-shield-check me-1"></i>Geschützt</span>
+                            {% else %}
+                            <span class="badge bg-secondary"><i class="bi bi-shield me-1"></i>Nicht geschützt</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('baum_detail', baum_id=baum.id) }}" class="btn btn-sm btn-outline-primary" title="Ansehen">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-tree display-4"></i>
+            <p class="mt-2">Sie haben noch keine Bäume registriert.</p>
+            <a href="{{ url_for('baum_neu') }}" class="btn btn-success">
+                <i class="bi bi-plus-circle me-1"></i>Ersten Baum registrieren
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Meine Anträge -->
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-file-earmark-text me-2"></i>Meine Anträge ({{ antraege|length }})</h5>
+        <a href="{{ url_for('antrag_neu') }}" class="btn btn-sm btn-light">
+            <i class="bi bi-plus-circle me-1"></i>Neuen Antrag stellen
+        </a>
+    </div>
+    <div class="card-body p-0">
+        {% if antraege %}
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Typ</th>
+                        <th>Baum</th>
+                        <th>Standort</th>
+                        <th>Eingereicht</th>
+                        <th>Status</th>
+                        <th>Aktionen</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for antrag in antraege %}
+                    <tr>
+                        <td><strong>{{ antrag.antragstyp }}</strong></td>
+                        <td>{{ antrag.baumart }}</td>
+                        <td class="small">{{ antrag.standort_adresse }}</td>
+                        <td class="small">{{ antrag.antragseingang[:10] }}</td>
+                        <td>
+                            {% if antrag.status == 'Eingereicht' %}
+                            <span class="badge bg-info"><i class="bi bi-hourglass-split me-1"></i>{{ antrag.status }}</span>
+                            {% elif antrag.status == 'In Prüfung' %}
+                            <span class="badge bg-warning text-dark"><i class="bi bi-search me-1"></i>{{ antrag.status }}</span>
+                            {% elif antrag.status == 'Gutachten erforderlich' %}
+                            <span class="badge bg-secondary"><i class="bi bi-file-medical me-1"></i>{{ antrag.status }}</span>
+                            {% elif antrag.status == 'Genehmigt' %}
+                            <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>{{ antrag.status }}</span>
+                            {% elif antrag.status == 'Abgelehnt' %}
+                            <span class="badge bg-danger"><i class="bi bi-x-circle me-1"></i>{{ antrag.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('antrag_detail', antrag_id=antrag.id) }}" class="btn btn-sm btn-outline-primary" title="Details">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-file-earmark display-4"></i>
+            <p class="mt-2">Sie haben noch keine Anträge gestellt.</p>
+            <a href="{{ url_for('antrag_neu') }}" class="btn btn-primary">
+                <i class="bi bi-file-earmark-plus me-1"></i>Antrag stellen
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
